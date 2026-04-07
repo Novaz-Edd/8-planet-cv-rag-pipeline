@@ -1,0 +1,16 @@
+﻿# Python Environment
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# Machine Learning Weights & Data
+backend/cv_model/weights/
+backend/cv_model/dataset/
+*.pt
+*.onnx
+
+# Vector Database
+backend/rag_engine/chroma_db/
+
+# OS Files
+.DS_Store
