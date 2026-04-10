@@ -3,6 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from ultralytics import YOLO
 import shutil
 import os
+from pydantic import BaseModel
+import sys
+import os
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from rag_engine.retrieve import ask_local_ai
 
 app = FastAPI(title="Solar System CV-RAG API")
 
@@ -51,3 +57,15 @@ async def predict_planet(file: UploadFile = File(...)):
         "planet": predicted_planet.upper(),
         "confidence": round(confidence, 2)
     }
+
+class ChatRequest(BaseModel):
+    question: str
+
+@app.post("/chat")
+async def chat_endpoint(request: ChatRequest):
+    try:
+        # Pass the user's question to your Llama 3 engine
+        response = ask_local_ai(request.question)
+        return {"answer": response}
+    except Exception as e:
+        return {"error": str(e)}
